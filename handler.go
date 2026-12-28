@@ -64,6 +64,17 @@ func handleUpdate(
 
 	if update.BusinessMessage != nil {
 		msg := update.BusinessMessage
+		    mediaType, fileID := extractMediaFromMessage(msg)
+
+    log.Printf(
+        "[BUSINESS-DIAG] chat_id=%d message_id=%d media_type=%q has_file_id=%t has_reply=%t protected=%t",
+        msg.Chat.ID,
+        msg.ID,
+        mediaType,
+        fileID != "",
+        msg.ReplyToMessage != nil,
+        msg.HasProtectedContent,
+    )
 
 		if err := saveMessageSnapshot(ctx, b, store, msg, "created", mediaMaxBytes); err != nil {
 			log.Printf("failed to save business message: %v", err)
