@@ -1714,7 +1714,6 @@ func (ms *MessageStore) MediaByConversation(ctx context.Context, conversationID 
 		FROM messages
 		WHERE conversation_id = $1
 			AND media_type IS NOT NULL
-			AND is_deleted = FALSE
 		ORDER BY message_date DESC, id DESC
 		LIMIT $2`,
 		conversationID,
