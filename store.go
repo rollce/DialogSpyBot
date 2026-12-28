@@ -790,11 +790,13 @@ func (ms *MessageStore) UpsertSubscriber(
 			is_admin = bot_subscribers.is_admin OR EXCLUDED.is_admin,
 			updated_at = NOW(),
 			last_seen_at = NOW()`,
-		userID,
-		strings.TrimSpace(username),
-		strings.TrimSpace(fullName),
-		isAdmin,
-		deliveryChatID,
+		last_seen_at = NOW()`,
+userID,
+strings.TrimSpace(username),
+strings.TrimSpace(fullName),
+deliveryChatID,
+isAdmin,
+)
 	)
 	return err
 }
